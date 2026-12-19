@@ -1,0 +1,23 @@
+name: Неправильна адреса / Wrong address
+description: Адреси немає в пошуку або підчерга не та / An address is missing or shows the wrong subqueue
+labels: [address]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Список адрес береться з energy.uz.gov.ua. Не пишіть сюди свою повну адресу, якщо не хочете, щоб її бачили всі: досить населеного пункту й вулиці.
+        The address list comes from energy.uz.gov.ua. This issue is public: the settlement and street are enough.
+  - type: input
+    id: place
+    attributes:
+      label: Населений пункт і вулиця / Settlement and street
+    validations:
+      required: true
+  - type: input
+    id: subqueue
+    attributes:
+      label: Яку підчергу показує Lampa і яку energy.uz.gov.ua / Subqueue shown by Lampa and by energy.uz.gov.ua
+  - type: textarea
+    id: details
+    attributes:
+      label: Подробиці / Details

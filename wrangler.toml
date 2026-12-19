@@ -1,0 +1,76 @@
+name = "lampa-web"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+
+# Your own domain, if you have one on this Cloudflare account (see README, "Run your own copy"). Keep it above
+# every [table], or TOML reads it as part of that table:
+# routes = [{ pattern = "example.org", custom_domain = true }]
+# Answer on <name>.<account>.workers.dev, which works without a domain.
+workers_dev = true
+
+# Builds public/app.js from src/client before `wrangler dev` and `wrangler deploy`.
+[build]
+command = "npm run build:client"
+watch_dir = "src"
+
+# Files in public/ are served as they are; anything else goes to the Worker.
+[assets]
+directory = "public"
+
+# The bundled address list (data/addresses.tsv) is imported as text.
+[[rules]]
+type = "Text"
+globs = ["**/*.tsv"]
+fallthrough = true
+
+# Poll the UZ page every 5 minutes, and look for due reminders every minute (SPEC §3, §7).
+[triggers]
+crons = ["*/5 * * * *", "* * * * *"]
+
+# Push jobs go through a queue, so one cron run never sends more than the subrequest limit allows
+# (SPEC §3.1). Without these two blocks the cron sends the pushes itself.
+[[queues.producers]]
+binding = "PUSH_QUEUE"
+queue = "lampa-push"
+
+[[queues.consumers]]
+queue = "lampa-push"
+max_batch_size = 40
+max_batch_timeout = 5
+max_retries = 3
+
+# Web Push contact, sent to push services in every VAPID token: your site's address or a mailto: link.
+# The keys are secrets: see SPEC §7.1 and .dev.vars.example.
+[vars]
+VAPID_SUBJECT = "https://example.org"
+# Google sign-in (SPEC §8): the OAuth client id from Google Cloud. Empty = sign-in hidden.
+# It also needs the secret SESSION_SECRET (at least 32 characters): `npx wrangler secret put SESSION_SECRET`.
+GOOGLE_CLIENT_ID = ""
+
+# Per-IP request limits (SPEC §9), counted at each Cloudflare location. `period` is 10 or 60 seconds;
+# `namespace_id` is any number unique within the account. Without these blocks nothing is limited.
+[[ratelimits]]
+name = "SEARCH_LIMIT"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "WRITE_LIMIT"
+namespace_id = "1002"
+simple = { limit = 20, period = 60 }
+
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lampa"
+# Put the id that `npx wrangler d1 create lampa` prints here. Local development (`npm run dev`) works with the
+# placeholder.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Workers Logs (SPEC §4.4): keeps the Worker's own log lines (failed checks of the UZ page, failed pushes
+# by push-service host) for a few days, to see why a check failed. Not the visitors' requests: invocation
+# logs are off, so no addresses, IPs or headers are stored.
+[observability.logs]
+enabled = true
+invocation_logs = false

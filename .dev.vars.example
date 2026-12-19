@@ -1,0 +1,9 @@
+# Secrets for `npm run dev`. Copy this file to .dev.vars (git ignores it) and fill it in.
+# In production set each with `npx wrangler secret put <NAME>` instead.
+
+# Web Push key pair: `npm run vapid -- --dev-vars` makes one and writes it to .dev.vars for you.
+VAPID_PUBLIC_KEY=
+VAPID_PRIVATE_KEY=
+
+# Signs the sign-in session cookie; at least 32 random characters. Only needed with GOOGLE_CLIENT_ID set.
+SESSION_SECRET=

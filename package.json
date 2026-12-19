@@ -1,0 +1,40 @@
+{
+  "name": "lampa-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Planned power outage schedule for Ukrzaliznytsia (UZ) electricity customers in Lviv Oblast: a Cloudflare Worker and PWA",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ctalebap/lampa-web.git"
+  },
+  "homepage": "https://lampa.homes",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.client.json && tsc --noEmit -p tsconfig.sw.json",
+    "dev": "wrangler dev --test-scheduled",
+    "db:migrate:local": "wrangler d1 migrations apply lampa --local",
+    "deploy": "wrangler deploy",
+    "deploy:prod": "wrangler deploy -c wrangler.production.toml",
+    "build:client": "esbuild src/client/main.ts --bundle --format=esm --target=es2020 --minify --outfile=public/app.js && esbuild src/sw/sw.ts --bundle --format=iife --target=es2020 --minify --outfile=public/sw.js",
+    "addresses": "node scripts/update-addresses.cjs",
+    "icons": "node scripts/icons.mjs",
+    "vapid": "node scripts/vapid.mjs",
+    "stats": "node scripts/stats.mjs"
+  },
+  "dependencies": {
+    "node-html-parser": "^9.0.17"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261208.1",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+public/app.js
+public/sw.js
+# Secrets: copy .dev.vars.example to .dev.vars for local development.
+.dev.vars
+.prod.vars
+# The maintainer's deployment (domain, D1 id, OAuth client). Forks configure wrangler.toml instead.
+wrangler.production.toml
+.DS_Store
