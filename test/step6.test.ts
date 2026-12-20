@@ -98,7 +98,12 @@ describe('privacy page', () => {
       expect(page).toContain(`href="${SOURCE_URL}/issues"`);
       expect(page).toContain('Вихідний код');
     }
-    expect(await (await get('/settings')).text()).toContain(`href="${SOURCE_URL}"`);
+    const settings = await (await get('/settings')).text();
+    expect(settings).toContain('<h2>Відкритий код</h2>');
+    expect(settings).toMatch(new RegExp(`<a class="link icon-link" href="${SOURCE_URL}"[^>]*><svg[^>]*>.*?</svg>Lampa на GitHub</a>`));
+    const en = await (await get('/settings', base, { Cookie: 'lang=en' })).text();
+    expect(en).toContain('<h2>Open source</h2>');
+    expect(en).toContain('Lampa on GitHub');
   });
 });
 

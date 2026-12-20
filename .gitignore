@@ -8,3 +8,5 @@ public/sw.js
 # The maintainer's deployment (domain, D1 id, OAuth client). Forks configure wrangler.toml instead.
 wrangler.production.toml
 .DS_Store
+# Local editor and agent settings
+.claude/

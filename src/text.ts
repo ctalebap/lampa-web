@@ -107,6 +107,10 @@ export interface Strings {
   contact: string;
   issues: string;
   sourceCode: string;
+  /** The "open source" group at the end of settings. */
+  openSource: string;
+  openSourceText: string;
+  openSourceLink: string;
   share: string;
   shareText: (sq: string) => string;
   shareCopied: string;
@@ -218,6 +222,9 @@ export const UK: Strings = {
   contact: 'Питання, помилки чи неправильна адреса:',
   issues: 'напишіть на GitHub',
   sourceCode: 'Вихідний код',
+  openSource: 'Відкритий код',
+  openSourceText: 'Lampa — вільна програма з відкритим кодом (ліцензія MIT). Код, помилки й побажання — на GitHub.',
+  openSourceLink: 'Lampa на GitHub',
   share: 'Поділитися',
   shareText: (sq) => `Графік відключень світла, підчерга ${sq}`,
   shareCopied: 'Посилання скопійовано',
@@ -326,6 +333,9 @@ export const EN: Strings = {
   contact: 'Questions, bugs or a wrong address:',
   issues: 'write on GitHub',
   sourceCode: 'Source code',
+  openSource: 'Open source',
+  openSourceText: 'Lampa is free, open source software (MIT license). The code, bug reports and suggestions are on GitHub.',
+  openSourceLink: 'Lampa on GitHub',
   share: 'Share',
   shareText: (sq) => `Power outage schedule, subqueue ${sq}`,
   shareCopied: 'Link copied',
