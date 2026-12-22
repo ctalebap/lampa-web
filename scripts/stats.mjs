@@ -6,24 +6,27 @@
 
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { PROD_CONFIG, WRANGLER, loginEnv } from './wrangler-prod.mjs';
 
 const local = process.argv.includes('--local');
 const daysArg = process.argv.indexOf('--days');
 const days = Math.min(Math.max(Number(process.argv[daysArg + 1]) || 14, 1), 366);
 
-/** The project's wrangler, run with this Node and no shell, so the SQL reaches it as one argument on Windows too. */
-const WRANGLER = fileURLToPath(new URL('../node_modules/wrangler/bin/wrangler.js', import.meta.url));
-/** The maintainer's deployment lives in wrangler.production.toml (git ignores it); forks use wrangler.toml. */
-const PROD_CONFIG = fileURLToPath(new URL('../wrangler.production.toml', import.meta.url));
-const config = !local && existsSync(PROD_CONFIG) ? ['-c', PROD_CONFIG] : [];
+/**
+ * The maintainer's deployment lives in wrangler.production.toml (git ignores it) and is read with the
+ * `wrangler login` account, whatever CLOUDFLARE_API_TOKEN says (scripts/wrangler-prod.mjs). Forks use
+ * wrangler.toml and their own environment.
+ */
+const production = !local && existsSync(PROD_CONFIG);
+const config = production ? ['-c', PROD_CONFIG] : [];
+const env = production ? loginEnv() : process.env;
 
 /** Runs one SQL statement through wrangler and returns its rows. */
 function query(sql) {
   const out = execFileSync(
     process.execPath,
     [WRANGLER, 'd1', 'execute', 'lampa', ...config, local ? '--local' : '--remote', '--json', '--command', sql.replace(/\s+/g, ' ')],
-    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] },
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], env },
   );
   return JSON.parse(out)[0].results;
 }

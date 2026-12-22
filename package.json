@@ -19,7 +19,7 @@
     "dev": "wrangler dev --test-scheduled",
     "db:migrate:local": "wrangler d1 migrations apply lampa --local",
     "deploy": "wrangler deploy",
-    "deploy:prod": "wrangler deploy -c wrangler.production.toml",
+    "deploy:prod": "node scripts/wrangler-prod.mjs deploy",
     "build:client": "esbuild src/client/main.ts --bundle --format=esm --target=es2020 --minify --outfile=public/app.js && esbuild src/sw/sw.ts --bundle --format=iife --target=es2020 --minify --outfile=public/sw.js",
     "addresses": "node scripts/update-addresses.cjs",
     "icons": "node scripts/icons.mjs",
