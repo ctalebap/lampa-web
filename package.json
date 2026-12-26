@@ -27,7 +27,7 @@
     "stats": "node scripts/stats.mjs"
   },
   "dependencies": {
-    "node-html-parser": "^9.0.22"
+    "node-html-parser": "^9.0.23"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261214.1",
